@@ -21,6 +21,14 @@ let values:Pair<int>[] = [first, second]
 Retirer cette annotation exigera de déplacer la création du type collection du
 parseur vers l'analyse typée.
 
+Un constructeur surchargé peut également fournir ce contexte : si tous les
+candidats visibles dont l’arité et les étiquettes conviennent partagent le même type pour un
+paramètre, ce type attendu est transmis à son argument. Une forme comme
+`Grid(values, [rows, columns])` peut donc utiliser des dimensions calculées
+lorsque le paramètre de forme est toujours `int[]`. La même règle vaut pour
+les arguments nommés et les listes vides. Des types de paramètres différents
+ne provoquent aucun choix arbitraire de surcharge.
+
 ## Distinguer émission et exécution des cibles
 
 Silex 0.44 distribue et vérifie nativement `macos-arm64`, `macos-x64`,

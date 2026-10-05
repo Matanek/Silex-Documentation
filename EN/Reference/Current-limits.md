@@ -21,6 +21,14 @@ let values:Pair<int>[] = [first, second]
 Removing this annotation will require moving collection type construction from
 the parser to typed analysis.
 
+An overloaded constructor can also provide this context: when all visible
+candidates with compatible arity and labels share the same parameter type, that
+expected type is passed to its argument. A form such as
+`Grid(values, [rows, columns])` can therefore use computed dimensions when the
+shape parameter is always `int[]`. The same rule applies to named arguments
+and empty lists. Different parameter types do not cause an arbitrary overload
+selection.
+
 ## Distinguish target emission from execution
 
 Silex 0.44 distributes and natively verifies `macos-arm64`, `macos-x64`,
