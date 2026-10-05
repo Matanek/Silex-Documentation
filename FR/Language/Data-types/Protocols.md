@@ -54,6 +54,11 @@ structure est copiée dans cette valeur dynamique ; une classe conserve son
 identité partagée. Les appels à travers une valeur de protocole sont traités
 comme modifiables, donc un récepteur direct se déclare avec `var`.
 
+Un module peut déclarer un helper recevant un protocole sans définir lui-même de
+conformance concrète. Son corps reste vérifié même si le programme ne l’appelle
+pas. Un appel effectif exige toujours une valeur nominalement conforme ; une
+déclaration abstraite ne crée aucune implémentation par défaut.
+
 ## Contraindre une spécialisation
 
 ```sx

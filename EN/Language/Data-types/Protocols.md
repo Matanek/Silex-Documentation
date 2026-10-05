@@ -54,6 +54,11 @@ into this dynamic value; a class preserves its shared identity. Calls through
 a protocol value are treated as mutable, so a direct receiver is declared with
 `var`.
 
+A module may declare a helper accepting a protocol without defining a concrete
+conformance itself. Its body remains type checked even when the program does
+not call it. An actual call still requires a nominally conforming value; an
+abstract declaration does not create a default implementation.
+
 ## Constrain a specialization
 
 ```sx
