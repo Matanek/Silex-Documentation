@@ -74,7 +74,10 @@ Déclarer un seul `init` ferme l'initialiseur automatique par champs nommés.
 Chaque champ `let` sans valeur déclarée doit alors être initialisé exactement
 une fois sur chaque chemin normal du constructeur. Il en va de même pour un
 champ `var` dont le type ne fournit ni valeur intrinsèque ni construction sans
-argument. Les champs déjà initialisés peuvent être lus pour calculer les
+argument. Un champ de classe sans expression `=` reste en attente même si la
+classe possède un constructeur sans argument ; sa référence doit être fournie
+explicitement. Cette règle vaut aussi pour une structure composée de tels
+champs sans initialiseur. Les champs déjà initialisés peuvent être lus pour calculer les
 suivants, mais `self` ne peut être utilisé dans son ensemble qu'après leur
 initialisation complète.
 

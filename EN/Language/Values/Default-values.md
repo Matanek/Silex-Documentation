@@ -50,6 +50,9 @@ an optional instead with `var selected:Player?`; its initial value is `null`.
 Inside a constructor, this rule does not force a field without an intrinsic
 value to become optional. The field may remain pending and receive its first
 value through `self.field = value`, provided every normal path initializes it
-before any read or use of `self`.
+before any read or use of `self`. In an explicit constructor, a class field
+without an `=` expression performs no automatic construction, even when
+`Player()` is available. Declaring `var player:Player = Player()` requests
+that construction explicitly.
 
 [Back to values](README.md) · [Choose a built-in type](Built-in-types.md)

@@ -114,6 +114,10 @@ Déclarez `init` lorsque la construction doit établir un invariant. Dès qu'un
 constructeur existe, l'initialiseur automatique par champs nommés disparaît.
 Un champ `let` sans valeur déclarée et un champ `var` dont le type ne fournit
 ni valeur intrinsèque ni construction sans argument restent alors en attente.
+Une référence de classe sans expression `=` reste en attente même si sa classe
+possède un constructeur sans argument : aucun objet intermédiaire n’est créé.
+Écrivez `var resource:Resource = Resource()` si cette construction préalable
+est souhaitée ; cette expression conserve ses effets avant le corps de `init`.
 Le constructeur doit les affecter sur chaque chemin normal. Un champ déjà
 initialisé peut être lu ; `self` dans son ensemble ne peut être utilisé qu'une
 fois tous les champs initialisés.

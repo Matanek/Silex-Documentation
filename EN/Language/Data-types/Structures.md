@@ -73,7 +73,10 @@ let point = Position(5)
 Declaring one `init` closes the automatic named-field initializer. Every `let`
 field without a declared value must then be initialized exactly once on every
 normal constructor path. The same applies to a `var` field whose type provides
-neither an intrinsic value nor construction without arguments. Initialized
+neither an intrinsic value nor construction without arguments. A class field
+without an `=` expression remains pending even if its class has a parameterless
+constructor; its reference must be supplied explicitly. The same applies to
+structures composed of such fields without initializers. Initialized
 fields may be read to compute later fields, but `self` as a whole cannot be
 used until initialization is complete.
 

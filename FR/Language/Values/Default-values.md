@@ -51,7 +51,10 @@ d'instance est valide, déclarez plutôt un optionnel avec
 Dans un constructeur, cette règle ne force pas un champ sans valeur
 intrinsèque à devenir optionnel. Le champ peut rester en attente puis recevoir
 sa première valeur par `self.field = value`, à condition que chaque chemin
-normal l'initialise avant toute lecture ou utilisation de `self`.
+normal l'initialise avant toute lecture ou utilisation de `self`. Dans un
+constructeur explicite, un champ de classe sans expression `=` n’entraîne
+aucune construction automatique, même si `Player()` est disponible. Déclarer
+`var player:Player = Player()` demande cette construction explicitement.
 
 [Revenir aux valeurs](README.md) ·
 [Choisir un type intégré](Built-in-types.md)

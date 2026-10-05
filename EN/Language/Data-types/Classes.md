@@ -112,7 +112,11 @@ Declare `init` when construction must establish an invariant. As soon as one
 constructor exists, the automatic named-field initializer disappears. Every
 `let` field without a declared value and every `var` field whose type provides
 neither an intrinsic value nor construction without arguments then remains
-pending. The constructor must assign them on every normal path. An initialized
+pending. A class reference without an `=` expression remains pending even if
+its class has a parameterless constructor: no intermediate object is created.
+Write `var resource:Resource = Resource()` when this prior construction is
+intended; the expression keeps its effects before the body of `init`.
+The constructor must assign them on every normal path. An initialized
 field may be read; `self` as a whole cannot be used until every field is
 initialized.
 
