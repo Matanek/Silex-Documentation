@@ -101,6 +101,39 @@ A module and its children form a qualified namespace. A public declaration
 explicitly named after a child takes precedence over that child module; a
 private declaration does not hide it from callers.
 
+## Mutual dependencies with a child
+
+A module may use a protocol from its child module while that protocol uses a type
+from the parent. Declarations are composed before function bodies are analyzed;
+the consumer's import order does not change their resolution.
+
+For example, within one package, `Group/@Value.sx` may declare:
+
+```sx
+use Group.Rules
+
+public struct Value { var amount:int }
+public func apply(operation:Rules.Operation, input:Value) Value {
+    var active = operation
+    return active.forward(input)
+}
+```
+
+The child module `Group/Rules.sx` then declares:
+
+```sx
+use Group
+
+public protocol Operation {
+    func forward(input:Group.Value) Group.Value
+}
+```
+
+This dependency may reach a deeper descendant. The cycle must remain within
+this module's hierarchy and the same package: passing through an unrelated
+branch or another owner remains rejected. Ordinary visibility rules apply to
+every declaration; a cycle does not publish any member.
+
 Without `Package.json`, compiling or editing an atom directly uses the parent
 of its directory as the implicit root. `Sandbox/Test/@Display.sx` therefore
 keeps the `Test` module identity, not `Test.@Display`.

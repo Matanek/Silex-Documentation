@@ -107,6 +107,39 @@ Un module et ses enfants forment un espace qualifié. Une déclaration publique
 explicitement nommée comme un enfant l'emporte sur ce module enfant ; une
 déclaration privée ne le masque pas pour les appelants.
 
+## Dépendances réciproques avec un enfant
+
+Un module peut utiliser un protocole de son sous-module, tandis que ce protocole
+utilise un type du module parent. Les déclarations sont composées avant l'analyse
+des corps ; l'ordre des imports du consommateur ne change pas leur résolution.
+
+Par exemple, dans un même package, `Group/@Value.sx` peut déclarer :
+
+```sx
+use Group.Rules
+
+public struct Value { var amount:int }
+public func apply(operation:Rules.Operation, input:Value) Value {
+    var active = operation
+    return active.forward(input)
+}
+```
+
+Le sous-module `Group/Rules.sx` déclare alors :
+
+```sx
+use Group
+
+public protocol Operation {
+    func forward(input:Group.Value) Group.Value
+}
+```
+
+Cette dépendance peut atteindre un descendant plus profond. Le cycle doit rester
+dans la hiérarchie de ce module et dans le même package : passer par une branche
+sans lien de parenté ou par un autre propriétaire reste refusé. Les visibilités
+habituelles s'appliquent à chaque déclaration ; un cycle ne publie aucun membre.
+
 Sans `Package.json`, compiler ou éditer directement un atome utilise le parent
 de son dossier comme racine implicite. `Sandbox/Test/@Display.sx` conserve
 ainsi l'identité de module `Test`, et non `Test.@Display`.
