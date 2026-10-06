@@ -3,10 +3,11 @@
 L'extension Silex pour Zed fournit la coloration syntaxique, les diagnostics,
 la complétion et la navigation grâce au serveur lancé par `silex lsp`.
 
-Pour Silex 0.44, l'extension n'est pas encore disponible dans la galerie Zed.
-Installez-la comme extension de développement depuis son dépôt officiel.
+Installez la version publiée depuis le catalogue Zed. L'installation manuelle
+depuis le dépôt reste disponible pour utiliser ou modifier une version de
+développement.
 
-## Préparer les outils nécessaires
+## Préparer Silex
 
 [Installez Silex](Installation.md), puis vérifiez que sa commande est
 accessible :
@@ -15,17 +16,32 @@ accessible :
 silex --version
 ```
 
-Installez aussi Git et Rust avec `rustup`, puis préparez la cible utilisée par
-les extensions Zed :
-
-```sh
-rustup target add wasm32-wasip2
-```
+Le serveur de langage est fourni par Silex, séparément de l'extension. Sa
+commande doit être accessible dans le `PATH` de l'utilisateur. Rust et Git ne
+sont pas nécessaires pour l'installation depuis le catalogue.
 
 Si Silex vient d'être ajouté au `PATH` pendant que Zed était ouvert, redémarrez
 Zed afin que l'extension puisse trouver la commande.
 
-## Installer le dépôt dans Zed
+## Installer depuis le catalogue Zed
+
+Dans Zed :
+
+1. ouvrez la vue **Extensions** avec `Cmd + Shift + X` sur macOS ou
+   `Ctrl + Shift + X` sur Linux et Windows ;
+2. recherchez **Silex**, puis cliquez sur **Install** ;
+3. ouvrez un fichier `.sx`.
+
+Zed sélectionne le langage Silex et démarre automatiquement `silex lsp`.
+
+## Installer manuellement la version de développement
+
+Installez Git et [Rust avec rustup](https://rust-lang.org/tools/install/), puis
+préparez la cible utilisée par les extensions Zed :
+
+```sh
+rustup target add wasm32-wasip2
+```
 
 Clonez l'extension dans un dossier que vous conserverez :
 
@@ -43,6 +59,10 @@ Dans Zed :
 Ouvrez ensuite un fichier `.sx`. Zed doit sélectionner le langage Silex et
 démarrer automatiquement `silex lsp`.
 
+L'extension de développement prend le dessus sur la version du catalogue. Pour
+revenir à la version publiée, désinstallez l'extension de développement depuis
+la vue **Extensions**, puis installez la version du catalogue.
+
 ## Compléter les membres hérités
 
 Dans une méthode de classe, tapez `self.` pour retrouver ses membres et les
@@ -56,21 +76,27 @@ privées, statiques, ajoutées par une extension ou déjà redéfinies sont excl
 
 ## Mettre l'extension à jour
 
-Récupérez la nouvelle version du dépôt :
+Pour la version du catalogue, utilisez la vue **Extensions** de Zed.
+
+Pour l'installation manuelle, récupérez la nouvelle version du dépôt :
 
 ```sh
 git -C Silex-Extension-Zed pull --ff-only
 ```
 
 Dans la palette de commandes de Zed, lancez ensuite
-`zed: rebuild dev extension`. Si seule la commande `silex` a été mise à jour,
-`editor: restart language server` suffit.
+`zed: rebuild dev extension`.
+
+Quelle que soit la méthode d'installation, si seule la commande `silex` a été
+mise à jour, `editor: restart language server` suffit.
 
 En cas d'échec du serveur ou de la compilation de l'extension, ouvrez le
 journal avec `zed: open log` et vérifiez à nouveau `silex --version` dans un
 terminal.
 
 Consultez le [dépôt de l'extension](https://github.com/Matanek/Silex-Extension-Zed)
-et la [procédure officielle des extensions de développement Zed](https://zed.dev/docs/extensions/developing-extensions#developing-an-extension-locally).
+ainsi que les procédures officielles Zed pour
+[installer une extension du catalogue](https://zed.dev/docs/extensions/installing-extensions)
+et [installer une extension de développement](https://zed.dev/docs/extensions/developing-extensions#developing-an-extension-locally).
 
 [Revenir aux outils](README.md) · [Installer l'extension pour VS Code](Install-VSCode-extension.md)
