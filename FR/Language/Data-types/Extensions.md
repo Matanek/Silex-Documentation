@@ -38,6 +38,13 @@ charger un module enfant à la demande : après `use STD.Math`, employer
 enfants inutilisés ne sont jamais chargés avidement parce que leur espace de
 noms parent est disponible.
 
+Les méthodes explicitement `module` appartiennent au module fournisseur de
+l’extension, même si le type cible vient d’un autre module. Elles peuvent être
+appelées depuis ses autres atomes et enfants d’implémentation lorsque ce
+fournisseur est activé. `local` reste limité au fichier exact ; une importation
+externe ne rend pas les méthodes `module` publiques.
+Un enfant qui définit son propre module composé conserve sa frontière.
+
 ## Ajouter une conformance
 
 ```sx

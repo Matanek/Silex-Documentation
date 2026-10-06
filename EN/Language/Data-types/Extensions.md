@@ -37,6 +37,13 @@ child module on demand: after `use STD.Math`, using `Math.Vec3` loads that
 child and activates the extensions it declares. Unused children are never
 loaded eagerly merely because their parent namespace is available.
 
+Explicitly module-visible methods belong to the extension provider module,
+even when the target type comes from another module. Other atoms and
+implementation children of that module can call them when the provider is
+activated. File-local methods remain restricted to their exact file; importing
+the provider from outside does not make module-visible methods public.
+A child that defines its own composed module retains its boundary.
+
 ## Add a conformance
 
 ```sx
