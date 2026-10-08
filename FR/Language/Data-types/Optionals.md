@@ -30,6 +30,13 @@ Les suffixes de type se composent de gauche à droite. `Position?[]` est une
 liste de positions optionnelles ; `Position[]?` est une liste elle-même
 optionnelle. `int?[3]` est un tableau fixe de trois entiers optionnels.
 
+Les parenthèses regroupent un type avant d'appliquer ses suffixes. Ainsi,
+`func(str) int?` désigne une fonction qui renvoie un entier optionnel,
+`(func(str) int)?` une fonction optionnelle qui renvoie un entier, et
+`(func(str) int?)?` une fonction optionnelle qui renvoie un entier optionnel.
+`(int?)[]` est identique à `int?[]` ; un tuple nécessite toujours deux éléments
+séparés par une virgule.
+
 Les suffixes optionnels peuvent se répéter. `T??` signifie `(T?)?` : `null`
 initialise la couche extérieure absente, promouvoir un `T?` ajoute une couche
 extérieure présente et promouvoir un `T` rend toutes les couches présentes.

@@ -29,6 +29,13 @@ Type suffixes compose from left to right. `Position?[]` is a list of optional
 positions; `Position[]?` is a list that is itself optional. `int?[3]` is a
 fixed array of three optional integers.
 
+Parentheses group a type before its suffixes are applied. Thus,
+`func(str) int?` is a function returning an optional integer,
+`(func(str) int)?` is an optional function returning an integer, and
+`(func(str) int?)?` is an optional function returning an optional integer.
+`(int?)[]` is equivalent to `int?[]`; a tuple still requires two elements
+separated by a comma.
+
 Optional suffixes may repeat. `T??` means `(T?)?`: `null` initializes an absent
 outer layer, promoting a `T?` adds a present outer layer, and promoting a `T`
 makes every layer present. A conditional binding and the `!` suffix remove one
