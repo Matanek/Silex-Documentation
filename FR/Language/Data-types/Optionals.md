@@ -22,6 +22,8 @@ func main() {
 Une valeur `T` est promue automatiquement vers `T?`, mais son extraction n'est
 jamais implicite. Le littéral `null` demande un type optionnel attendu.
 
+Une conversion numérique implicite peut précéder cette promotion : une valeur `float` peut alimenter `float64?`. Les valeurs déjà optionnelles ne sont pas extraites ou converties implicitement ; `float?` ne devient pas `float64?`. Les rétrécissements restent explicites.
+
 ## Composer les suffixes
 
 Les suffixes de type se composent de gauche à droite. `Position?[]` est une

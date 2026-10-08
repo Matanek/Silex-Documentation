@@ -48,6 +48,11 @@ Lorsqu'un entier peut alimenter une surcharge `float` et une surcharge
 `float64` sélectionne la surcharge `float64`. Cette règle vaut pour les appels
 positionnels comme pour les appels nommés.
 
+Un argument nommé de méthode surchargée reçoit le type attendu lorsque tous
+les candidats applicables partagent ce type pour le paramètre. Cela permet
+de fournir une liste de structures ou de protocoles sans annoter un tableau
+intermédiaire ; des types différents ne choisissent aucune surcharge arbitrairement.
+
 Une surcharge concrète applicable a priorité sur l'inférence d'une fonction
 générique.
 

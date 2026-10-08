@@ -44,6 +44,11 @@ When an integer can feed both a `float` and a `float64` overload, Silex prefers
 `float`, meaning `float32`. A value already typed as `float64` selects the
 `float64` overload. This rule applies to positional and named calls alike.
 
+A named argument of an overloaded method receives an expected type when all
+applicable candidates share that parameter type. Lists of structures or protocols
+therefore need no separately annotated intermediate array; conflicting types
+do not select an overload arbitrarily.
+
 An applicable concrete overload takes priority over generic function
 inference.
 

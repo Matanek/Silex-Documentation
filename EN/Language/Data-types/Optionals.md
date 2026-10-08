@@ -21,6 +21,8 @@ func main() {
 A `T` value is automatically promoted to `T?`, but extraction is never
 implicit. The `null` literal requires an expected optional type.
 
+Implicit numeric widening may precede this promotion: a `float` value can feed `float64?`. Already optional values are neither unwrapped nor converted implicitly; `float?` does not become `float64?`. Narrowing remains explicit.
+
 ## Compose suffixes
 
 Type suffixes compose from left to right. `Position?[]` is a list of optional
