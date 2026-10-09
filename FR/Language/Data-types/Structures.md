@@ -131,5 +131,15 @@ Les [membres statiques](Static-members.md), les
 leurs pages dédiées afin de ne pas mélanger ces contrats avec la sémantique de
 valeur ordinaire.
 
+## Construire un arbre
+
+Une structure peut contenir une liste dynamique de son propre type. La liste
+sépare les niveaux et chaque valeur reste finie. Un champ de même type
+directement imbriqué, sans liste dynamique ni classe, reste refusé : sa
+représentation serait infinie. Les copies conservent les ressources de chaque
+niveau et leur destruction les libère.
+
+Voir [la preuve exécutable des collections récursives](../../../../Silex/Tests/Types/Structures/RecursiveCollections.sx).
+
 [Revenir aux types de données](README.md) ·
 [Partager une identité avec une classe](Classes.md)

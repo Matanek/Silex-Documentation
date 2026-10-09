@@ -82,6 +82,8 @@ vertices[index].color.a = 0.5
 Chaque champ traversé doit être modifiable et la collection doit être atteinte
 par une liaison ou une référence modifiable.
 
+Dans une liste d’éléments optionnels, `values.append(null)` ajoute un élément absent. Le type optionnel vient du récepteur ; `append` continue également d’accepter une séquence compatible.
+
 ## Copier une tranche
 
 ```sx

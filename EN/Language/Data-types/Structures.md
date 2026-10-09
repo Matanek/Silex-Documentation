@@ -129,5 +129,14 @@ therefore also exposes `Window.Settings`.
 their [cleanup](Cleanup.md) have dedicated pages so these contracts are not
 mixed with ordinary value semantics.
 
+## Build a tree
+
+A structure can contain a dynamic list of its own type. The list separates
+levels and each value remains finite. A directly nested field of the same type,
+without a dynamic list or class, remains invalid: its representation would be
+infinite. Copies retain resources at each level and destruction releases them.
+
+See the [executable recursive collection check](../../../../Silex/Tests/Types/Structures/RecursiveCollections.sx).
+
 [Back to data types](README.md) ·
 [Share an identity with a class](Classes.md)

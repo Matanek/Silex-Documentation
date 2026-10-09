@@ -81,6 +81,8 @@ vertices[index].color.a = 0.5
 Every traversed field must be mutable, and the collection must be reached
 through a mutable binding or reference.
 
+In a list of optional elements, `values.append(null)` adds an absent element. Its optional type comes from the receiver; `append` also continues to accept a compatible sequence.
+
 ## Copy a slice
 
 ```sx
