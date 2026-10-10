@@ -126,6 +126,12 @@ Une fonction anonyme imbriquée peut capturer une liaison de n'importe quel
 niveau lexical parent ; les niveaux intermédiaires transportent ce contexte
 automatiquement.
 
+L’accès aux membres reste lexical : une fonction anonyme créée dans une méthode
+peut utiliser ses membres `private` et les membres `protected` autorisés dans
+cette méthode, y compris dans une fonction anonyme imbriquée. Capturer un objet
+depuis une fonction extérieure ne donne aucun droit supplémentaire sur ses
+membres. Une méthode ajoutée par `extend` conserve les restrictions des extensions.
+
 Les captures anonymes et les méthodes liées à des structures sont des emprunts
 lexicaux. Elles ne copient pas la valeur capturée et ne prolongent pas sa durée
 de vie. Une fonction avec captures, ou une méthode liée à une structure locale,

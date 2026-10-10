@@ -123,6 +123,12 @@ print(count) // 2
 A nested anonymous function may capture a binding from any lexical parent
 level; intermediate levels carry that context automatically.
 
+Member access remains lexical: an anonymous function created inside a method
+can use its `private` members and the `protected` members available to that
+method, including inside a nested anonymous function. Capturing an object from
+an outside function grants no additional access to its members. A method added
+with `extend` retains the restrictions of extensions.
+
 Anonymous captures and methods bound to structures are lexical borrows. They
 do not copy the captured value or extend its lifetime. A function with captures, or a method bound to a
 local structure, can be passed to a synchronous call but cannot be returned
