@@ -27,7 +27,7 @@ struct Thermometer {
 `Rectangle(width:6, height:7).area` appelle le getter. L'affectation exacte
 `thermometer.celsius = 21` appelle le setter avec `21` dans son paramètre
 explicite `value`. Un setter ne retourne aucune valeur et ne constitue pas un
-site de propagation pour `try` ou `Result` : une écriture susceptible d'échouer
+site de capture d'un `Result` : une écriture susceptible d'échouer
 doit rester une méthode explicite.
 
 `get` et `set` sont contextuels. Ils restent disponibles comme identifiants

@@ -50,9 +50,9 @@ is neither virtual nor callable and is followed by no explicit `super` call.
 
 ## Clean up every normal exit
 
-`return`, `break`, `continue`, and `try` propagation clean up every scope they
-leave. Fatal termination with `panic`, an assertion failure, or a runtime error
-does not promise this cleanup.
+`return`, `break`, and `continue` clean up every scope they leave,
+including from a `try … else` branch. Fatal termination with `panic`, an
+assertion failure, or a runtime error does not promise this cleanup.
 
 [Back to data types](README.md) ·
 [Copy or transfer a value](../Ownership/Copy-and-move.md)

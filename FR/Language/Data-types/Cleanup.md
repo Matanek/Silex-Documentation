@@ -51,9 +51,9 @@ explicite à `super`.
 
 ## Nettoyer toutes les sorties normales
 
-`return`, `break`, `continue` et la propagation de `try` nettoient chaque portée
-qu'ils quittent. Une terminaison fatale avec `panic`, un échec d'assertion ou
-une erreur d'exécution ne promet pas ce nettoyage.
+`return`, `break` et `continue` nettoient chaque portée qu'ils quittent, y
+compris depuis une branche `try … else`. Une terminaison fatale avec `panic`,
+un échec d'assertion ou une erreur d'exécution ne promet pas ce nettoyage.
 
 [Revenir aux types de données](README.md) ·
 [Copier ou transférer une valeur](../Ownership/Copy-and-move.md)

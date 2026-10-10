@@ -17,11 +17,11 @@ func main() {
 
 Le verrou est récursif : le code protégé peut appeler une fonction qui ouvre
 elle-même un bloc `mutex`. Silex le libère à chaque sortie du bloc, y compris
-avec `return`, `break`, `continue` ou la propagation récupérable de `try`.
+avec `return`, `break` ou `continue` depuis une branche `try … else`.
 
 Il n'existe volontairement aucune opération manuelle `lock` ou `unlock`. La
 portée lexicale du bloc garantit que le verrou ne reste pas détenu après une
 sortie anticipée.
 
 [Revenir au contrôle de l'exécution](README.md) ·
-[Retourner une erreur récupérable](../Functions/Result.md)
+[Appeler une opération qui peut échouer](../Functions/Result.md)

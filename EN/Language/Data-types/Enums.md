@@ -111,8 +111,8 @@ match condition {
 }
 ```
 
-An expression branch in a statement `match` must be a call, cascade, `try`
-propagation, or another `match`. Blocks and these short branches may be mixed,
+An expression branch in a statement `match` must be a call, cascade, `try … else`
+handler, or another `match`. Blocks and these short branches may be mixed,
 and branches never fall through implicitly.
 
 ## Compute a value inside a block
@@ -208,4 +208,4 @@ the active variant.
 Generic enums are covered with [generic types](Generics.md).
 
 [Back to data types](README.md) ·
-[Return a recoverable error](../Functions/Result.md)
+[Call an operation that can fail](../Functions/Result.md)

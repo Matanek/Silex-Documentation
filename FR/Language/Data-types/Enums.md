@@ -114,7 +114,7 @@ match condition {
 ```
 
 Une branche expression d'un `match` instruction doit être un appel, une
-cascade, une propagation avec `try` ou un autre `match`. Les blocs et ces
+cascade, un traitement avec `try … else` ou un autre `match`. Les blocs et ces
 branches courtes peuvent être mélangés et ne continuent jamais implicitement
 vers la branche suivante.
 
@@ -215,4 +215,4 @@ Les enums génériques sont traités avec
 [les types génériques](Generics.md).
 
 [Revenir aux types de données](README.md) ·
-[Retourner une erreur récupérable](../Functions/Result.md)
+[Appeler une opération qui peut échouer](../Functions/Result.md)
