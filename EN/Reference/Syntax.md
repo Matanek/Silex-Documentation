@@ -67,7 +67,8 @@ and constraints.
 | Detached copy | `copy value` |
 | Transfer | `move value` |
 | Checked conversion | `value as Type` |
-| Success propagation | `try operation()` |
+| Result capture | `try operation()` |
+| Explicit failure handling | `try operation() else error { return ... }` |
 | Critical section | `mutex { ... }` |
 | Method cascade | `value..update()` |
 | Bound instance method | `receiver.method` |

@@ -1,12 +1,11 @@
-# Return a recoverable error
+# Call an operation that can fail
 
-`Result<T,E>` represents either `success(T)` or `failure(E)`. Unlike `panic`,
-the caller can inspect or propagate this failure.
+Declare a recoverable operation once with `Result<T,E>`. An ordinary call gives
+the value `T`; on failure, it triggers a `panic`. Add `try` when you want to
+receive the `Result` and decide how to handle the error.
 
 ```sx
-enum ParseError {
-    invalid(str)
-}
+enum ParseError { invalid(str) }
 
 func parse(text:str) Result<int,ParseError> {
     if text.count() == 0 {
@@ -16,75 +15,118 @@ func parse(text:str) Result<int,ParseError> {
 }
 
 func main() {
-    let message = match parse("42") {
-        success(value) => "value: $(value)"
-        failure(error) => "invalid"
+    let answer = parse("42")
+    print(answer)
+
+    let result = try parse("")
+    match result {
+        success(value) => { print(value) }
+        failure(error) => {
+            match error { invalid(reason) => { print(reason) } }
+        }
     }
-    print(message)
 }
 ```
 
-Here, `match` handles both variants without leaving an implicit failure.
+This program prints `42`, then `empty`. Both calls use the same function.
+No `try_` prefix or second implementation is needed. The expected type around
+the call does not choose its mode: a `Result<int,ParseError>` variable must
+receive `try parse(...)`, rather than `parse(...)`.
 
-## Propagate with `try`
+## Keep an error as a value
+
+`try parse(text)` produces `Result<int,ParseError>`: `success(int)` or
+`failure(ParseError)`. Capturing does not automatically return the error
+from the enclosing function. It does not catch `panic` in the function body,
+receiver, or arguments.
+
+In this fragment, `argument()` uses an ordinary call; only `parse(...)` is
+captured:
+
+```sx
+let result = try parse(argument())
+```
+
+The function, receiver, arguments, and defaults are evaluated once.
+Free functions, methods, and callbacks follow the same rule. A function
+reference keeps its declared `Result<T,E>` signature.
+
+A function returning `T` directly uses an ordinary call. Applying `try` to an
+expression that does not provide a `Result` is a compile error. A capture written
+alone as a statement must be used, even with `Result<void,E>`; inspect it with
+`match` or store it in a variable. An ordinary call to a `Result<void,E>`
+operation is a statement with no value: it continues on `success()` and panics
+on `failure(error)`.
+
+## Handle or return the error explicitly
+
+`try … else` extracts the success and runs a branch on failure. That branch
+must leave the current flow. In this fragment, `load` explicitly returns
+the same error:
 
 ```sx
 func load(text:str) Result<int,ParseError> {
-    let value = try parse(text)
-    return Result<int,ParseError>.success(value)
-}
-```
-
-On success, `try` produces the `T` value. On failure, it immediately returns
-the same error type from the enclosing function. This is ordinary control
-flow, not an exception.
-
-For `Result<void,E>`, construct success with `success()` and write
-`try operation()` as a statement.
-
-## Handle failure locally
-
-Add an `else` block when failure should leave the current flow differently.
-Bind `error` only if the branch uses the original value:
-
-```sx
-func load(text:str) Result<int,AppError> {
     let value = try parse(text) else error {
-        return Result<int,AppError>.failure(AppError.input(error))
+        return Result<int,ParseError>.failure(error)
     }
-    return Result<int,AppError>.success(value)
+    return Result<int,ParseError>.success(value + 1)
 }
 ```
 
-Write `else { ... }` to deliberately ignore the error. Every path in the block
-must exit with `return`, `break`, `continue`, or another guaranteed
-termination; this block never supplies a replacement value.
+Bind `error` when you use the original value. Write `else { ... }` to ignore it
+intentionally. Every path in the block must exit with `return`, `break`,
+`continue`, or another guaranteed termination; the block never provides a
+replacement value.
 
-At a command boundary, a short form replaces any error type with a `str`
-failure and returns it immediately:
+To forward the `Result` without inspecting its contents, write
+`return try parse(text)` from a function with the same return contract.
+
+At a command boundary, this short form replaces the error with a `str`
+message and returns it from the enclosing function:
 
 ```sx
 func load_for_cli(text:str) Result<int,str> {
-    let value = try parse(text) else error "unable to parse: $(text)"
+    let value = try parse(text) else error "cannot parse: $(text)"
     return Result<int,str>.success(value)
 }
 ```
 
-The message is evaluated once on failure and never on success. The original
-error is deliberately unavailable in this form.
+The message is evaluated once on failure and never on success.
+The original error is unavailable in this form.
 
 ## Transform the error type
 
-```sx
-func convert(error:ParseError) AppError {
-    return AppError.input(error)
-}
+This fragment preserves the parsing result, then the transformation result:
 
-let config = map_error(parse(text), convert)
+```sx
+enum AppError { input(ParseError) }
+
+func convert(error:ParseError) AppError { return AppError.input(error) }
+
+let config = try map_error(try parse(text), convert)
 ```
 
 `map_error` calls the named transformation exactly once on failure and never
-on success.
+on success. As with any recoverable call, its ordinary call produces the success
+or panics; `try map_error(...)` preserves the new Result.
+
+## Keep Result constructions and data
+
+`Result<int,ParseError>.success(42)` and `.failure(error)` construct Result
+values. An existing Result variable remains data when read, passed to a
+function, or returned.
+
+An ordinary call extracts one layer: a `Result<Result<int,E>,F>` operation
+produces a `Result<int,E>`. A `Result<T?,E>` return produces `T?`. A direct
+`Result<T,E>?` return stays optional; `try` does not unwrap the optional to
+look for a Result inside it.
+
+Optional access to a recoverable method follows the same choice:
+`source?.read()` produces `T?`, and `try source?.read()` produces
+`Result<T,E>?`. When the receiver is absent, the method is not called.
+
+A fatal failure displays the original error and call site. It does not promise
+the scope cleanup that a normal termination with `return` would perform.
 
 [Back to functions](README.md) ·
 [Choose with an enum and `match`](../Data-types/Enums.md)

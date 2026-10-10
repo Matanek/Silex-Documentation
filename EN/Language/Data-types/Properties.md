@@ -26,8 +26,8 @@ struct Thermometer {
 
 `Rectangle(width:6, height:7).area` calls the getter. The exact assignment
 `thermometer.celsius = 21` calls the setter with `21` in its explicit `value`
-parameter. A setter returns no value and is not a propagation site for `try`
-or `Result`: a write that may fail must remain an explicit method.
+parameter. A setter returns no value and is not a Result capture site: a write
+that may fail must remain an explicit method.
 
 `get` and `set` are contextual. They remain available as ordinary identifiers
 outside a property block.

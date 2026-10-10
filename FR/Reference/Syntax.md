@@ -67,7 +67,8 @@ comportement et ses contraintes.
 | Copie détachée | `copy value` |
 | Transfert | `move value` |
 | Conversion contrôlée | `value as Type` |
-| Propagation d'une réussite | `try operation()` |
+| Capture d'un Result | `try operation()` |
+| Traitement explicite de l'échec | `try operation() else error { return ... }` |
 | Section critique | `mutex { ... }` |
 | Cascade de méthode | `value..update()` |
 | Méthode d'instance liée | `receiver.method` |
