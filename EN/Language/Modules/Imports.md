@@ -40,7 +40,9 @@ root of `Sources/`. `Package.` better expresses the intent when the path must
 not depend on the importing file's folder.
 
 `as` chooses another local name. The `add` alias above creates neither a new
-declaration nor a new type.
+declaration nor a new type. Names selected after a receiver remain its member names:
+importing a function with `as count` does not change the method called by
+`counter.count()`.
 
 ## Import a neighboring module
 
