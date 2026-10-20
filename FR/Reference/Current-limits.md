@@ -29,6 +29,13 @@ lorsque le paramètre de forme est toujours `int[]`. La même règle vaut pour
 les arguments nommés et les listes vides. Des types de paramètres différents
 ne provoquent aucun choix arbitraire de surcharge.
 
+## Modifier une structure obtenue par une propriété de protocole
+
+Les lectures et affectations directes de propriétés protocolaires sont prises
+en charge. Un appel mutateur sur une structure obtenue par un getter de
+protocole, comme `value.cell.bump()`, n'est pas encore pris en charge. Ce cas
+peut produire une erreur de compilation sans diagnostic source localisé.
+
 ## Distinguer émission et exécution des cibles
 
 Silex 0.44 distribue et vérifie nativement `macos-arm64`, `macos-x64`,

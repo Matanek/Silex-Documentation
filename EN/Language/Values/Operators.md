@@ -74,6 +74,10 @@ Comparing `T?` with a `T` value promotes the latter to an optional. Thus,
 `maybe_name == "Silex"` checks both the string's presence and its contents; an
 absent value produces `false`.
 
+Comparing an optional with the `null` literal only tests presence, even when its
+payload is not comparable, such as a dynamic protocol. This does not make two
+values of that protocol comparable.
+
 ## Combine conditions
 
 ```sx

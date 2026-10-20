@@ -80,6 +80,10 @@ Comparer `T?` avec une valeur `T` promeut cette dernière en optionnel. Ainsi,
 `maybe_name == "Silex"` vérifie à la fois la présence de la chaîne et son
 contenu ; une absence produit `false`.
 
+Comparer un optionnel au littéral `null` vérifie seulement sa présence, même
+si son contenu n'est pas comparable, par exemple un protocole dynamique. Cela
+ne rend pas comparables deux valeurs de ce protocole.
+
 ## Combiner des conditions
 
 ```sx

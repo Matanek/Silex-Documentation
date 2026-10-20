@@ -29,6 +29,13 @@ shape parameter is always `int[]`. The same rule applies to named arguments
 and empty lists. Different parameter types do not cause an arbitrary overload
 selection.
 
+## Mutate a structure obtained through a protocol property
+
+Direct reads and assignments of protocol properties are supported. A mutating
+call on a structure obtained through a protocol getter, such as
+`value.cell.bump()`, is not supported yet. This case may produce a compilation
+error without a localized source diagnostic.
+
 ## Distinguish target emission from execution
 
 Silex 0.44 distributes and natively verifies `macos-arm64`, `macos-x64`,
