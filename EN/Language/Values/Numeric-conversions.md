@@ -44,4 +44,33 @@ visible.
 `as` converts numeric values only. It does not turn a number into text or
 change the type of another value.
 
+## Deliberately round floating precision
+
+`round_float<T>(value)` converts a number to `float32` or `float64`,
+explicitly allowing rounding. The target type is required; `float` means
+`float32`. Fragment:
+
+```sx
+let precise:float64 = 0.1
+let rounded = round_float<float32>(precise)
+
+assert(rounded == 0.1)
+assert((rounded as float64) != precise)
+```
+
+The result is the nearest representable number in the target format. A tie
+between two representable values selects the one with an even final bit.
+Conversion preserves signed zeros, produces subnormals or zero on underflow,
+and produces
+infinity when the rounded result exceeds the format's finite range. Infinities
+and NaNs propagate; no particular NaN payload is guaranteed. Between floating
+formats, a conversion to the same width or a widening conversion loses no
+precision.
+
+The argument may also be written as `value:precise`. The source may be an
+integer or floating value; the target must be floating. This operation does
+not round a number to an integer. `as` retains its lossless check; using
+`round_float` makes acceptance of rounding explicit. This intrinsic function
+is called directly rather than used as a function value.
+
 [Back to values](README.md) · [Choose a built-in type](Built-in-types.md)
