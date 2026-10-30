@@ -125,5 +125,7 @@ replacement produces a `T`, while `T? ?? T?` remains optional. The operator is
 right-associative and has lower precedence than logical and arithmetic
 operators.
 
+Collection literals on the right receive the optional payload type. Thus, `cached_rows ?? []` keeps the row type even without a result annotation; the same context reaches tuple literals and nested lists. Ordinary numeric fallbacks retain their widening behavior.
+
 [Back to data types](README.md) ·
 [Choose with an enum and `match`](Enums.md)

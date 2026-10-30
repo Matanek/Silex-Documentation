@@ -126,5 +126,7 @@ remplacement `T` produit un `T`, tandis que `T? ?? T?` reste optionnel.
 L'opérateur s'associe à droite et possède une priorité plus faible que les
 opérateurs logiques et arithmétiques.
 
+Les littéraux de collection à droite reçoivent le type de la valeur optionnelle. Ainsi, `cached_rows ?? []` conserve le type des lignes, même sans annotation du résultat ; le même contexte traverse les littéraux de tuples et les listes imbriquées. Les remplacements numériques ordinaires conservent leur élargissement.
+
 [Revenir aux types de données](README.md) ·
 [Choisir avec un enum et `match`](Enums.md)
