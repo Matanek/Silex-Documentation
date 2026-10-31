@@ -19,7 +19,7 @@ silex compile <source.sx> [--backend <native|llvm>] [--target <target>]
 | Option | Commandes | Effet |
 | --- | --- | --- |
 | `--backend` | `run`, `test`, `compile` | choisit explicitement `native` ou `llvm` |
-| `-d`, `--debug` | `run`, `compile` | choisit Debug (défaut de `run`) et désactive les optimisations Release |
+| `-d`, `--debug` | `run`, `compile` | choisit Debug (défaut de `run`) ; en natif, conserve contrôles et informations source avec une préparation légère |
 | `-r`, `--release` | `run`, `compile` | choisit Release (défaut de `compile`) |
 | `-n`, `--nocache` | `run`, `interpret`, `test`, `compile` | ignore le cache pour cette commande |
 | `--emit-ir` | `run`, `interpret`, `test` | écrit l'IR textuelle avant le résultat |

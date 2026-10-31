@@ -91,6 +91,13 @@ pas `--backend`.
 Release applique les optimisations du compilateur sans modifier les règles de
 sécurité du langage.
 
+Le Debug natif conserve les contrôles et les informations source, avec une
+préparation légère des valeurs et leur placement en registres pour le
+développement quotidien. Les petits helpers sans branchement peuvent être
+intégrés à leur appelant : chaque appel source ne correspond donc pas
+nécessairement à une entrée distincte dans la pile du débogueur. Release applique des transformations
+plus poussées.
+
 Sélectionnez explicitement Release pour exécuter un programme optimisé, ou
 Debug pour diagnostiquer le code produit par `compile` :
 
