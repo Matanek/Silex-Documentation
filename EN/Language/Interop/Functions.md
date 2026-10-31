@@ -40,7 +40,7 @@ system errors, and their conversion to its public error type.
 A C function without a result uses `void`. Calling it as a statement creates
 no hidden Silex value. Unsigned byte parameters and results use exactly
 `uint8`; declaring an eight-bit C `Boolean` result as `uint32` violates the
-ABI.
+ABI. A sixteen-bit unsigned C integer, such as `VARTYPE`, uses `uint16`.
 
 The accepted surface remains deliberately narrow: explicitly sized integers
 and floats, `C.Pointer<T>`, `C.MutablePointer<T>`, and `void` returns. Memory

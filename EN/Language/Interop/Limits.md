@@ -34,15 +34,19 @@ storage for `C.MutablePointer<T>`.
 
 ## Missing capabilities
 
-General retained pointers, capturing callbacks, first-class C structures,
-variadic calls, arbitrary library paths, and public foreign providers are not
-implemented. Named callbacks with opaque class context exist for thread
-adapters.
+General retained pointers, capturing callbacks, C unions, arbitrary C structure
+layouts, variadic calls, arbitrary library paths, and public foreign providers
+are not implemented. Statically resolved capture-free callbacks can receive an
+opaque class context.
 
-A raw C structure remains fixed contiguous scalar storage, private to a
-platform module and accompanied by its explicit layout. The distribution
-matrix verifies system adapters on all six hosts without exposing their ABIs
-or layouts to applications.
+In addition to C scalars and pointers, `C.call` and callbacks accept only flat
+record parameters made of `int`, `uint`, or `float64` fields. Their results
+remain scalar. This bounded form is described with [callbacks](Callbacks.md).
+
+Other raw C layouts remain fixed contiguous scalar storage, private to a
+platform module and accompanied by an explicit layout. The distribution matrix
+checks system adapters on all six hosts without exposing their ABIs or layouts
+to applications.
 
 ## Hide the platform behind a Silex API
 

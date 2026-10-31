@@ -41,7 +41,8 @@ public.
 Une fonction C sans résultat emploie `void`. L'appeler comme instruction ne
 crée aucune valeur Silex cachée. Les paramètres et résultats octet non signés
 emploient `uint8` exactement ; déclarer en `uint32` un résultat C de type
-`Boolean` huit bits ne respecte pas l'ABI.
+`Boolean` huit bits ne respecte pas l'ABI. Un entier C non signé de seize bits,
+comme `VARTYPE`, emploie `uint16`.
 
 La surface acceptée reste volontairement étroite : entiers et flottants de
 largeur explicite, `C.Pointer<T>`, `C.MutablePointer<T>` et `void` en retour.
