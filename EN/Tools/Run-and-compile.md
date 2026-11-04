@@ -85,6 +85,12 @@ interpret` remains a separate reference path and does not accept `--backend`.
 `run` uses Debug mode by default; `compile` uses Release. Release mode applies
 compiler optimizations without changing the language's safety rules.
 
+Native Debug preserves checks and source information while applying lightweight
+value preparation and register placement for everyday development. Small
+straight-line helpers may be inlined into their caller, so each source call
+does not necessarily correspond to a debugger frame. Release applies deeper
+transformations.
+
 Explicitly select Release to run an optimized program, or Debug to diagnose
 code produced by `compile`:
 
