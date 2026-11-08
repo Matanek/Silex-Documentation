@@ -1,4 +1,4 @@
-# Connaître les limites de Silex 0.44
+# Connaître les limites de Silex 0.48
 
 Le compilateur garde volontairement une surface réduite. Les fonctionnalités
 suivantes ne sont pas implémentées :
@@ -38,7 +38,7 @@ peut produire une erreur de compilation sans diagnostic source localisé.
 
 ## Distinguer émission et exécution des cibles
 
-Silex 0.44 distribue et vérifie nativement `macos-arm64`, `macos-x64`,
+Silex 0.48 distribue et vérifie nativement `macos-arm64`, `macos-x64`,
 `linux-arm64`, `linux-x64`, `windows-arm64` et `windows-x64`. La chaîne de
 publication construit une archive autonome pour chaque cible, contrôle son
 architecture, la réinstalle par le script public dans un environnement vierge,
