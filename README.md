@@ -13,6 +13,7 @@ French pages.
 ## Versions
 
 - `main`: next Silex version · prochaine version de Silex.
+- `release/0.48`: Silex 0.48.x.
 - `release/0.47`: Silex 0.47.x.
 - `release/0.46`: Silex 0.46.x.
 - `release/0.45`: Silex 0.45.x.
