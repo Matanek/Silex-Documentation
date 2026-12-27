@@ -6,6 +6,16 @@ Installez un package public avec son nom enregistré :
 silex install STD
 ```
 
+Dès le premier contact avec le registre, `silex install` affiche les étapes
+sur la sortie d’erreur standard (`stderr`). Chaque ligne `[ready]` indique le
+nom et la version du package, puis précise si Silex vient de l’installer
+ou si cette version était déjà présente.
+
+Dans un terminal interactif, le pourcentage concerne le fichier en cours de
+téléchargement. Si vous redirigez `stderr` vers un fichier, vous obtenez un
+journal sans animation. En cas de succès, Silex indique combien de packages
+ont été installés, combien étaient déjà présents et la durée totale.
+
 Depuis la bascule du domaine public, Silex 0.45.0 reconnaît la capacité `/v2`
 du registre Cloudflare et lit les versions conservées dans D1/R2. Une panne de
 cette vérification n'entraîne pas de retour silencieux vers l'ancien index

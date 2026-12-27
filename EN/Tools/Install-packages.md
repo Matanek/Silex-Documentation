@@ -6,6 +6,16 @@ Install a public package with its registered name:
 silex install STD
 ```
 
+From the first registry request, `silex install` reports each step on
+standard error (`stderr`). Each `[ready]` line gives the package name and
+version and tells you whether Silex just installed it or that version was
+already present.
+
+In an interactive terminal, the percentage refers to the file currently
+downloading. Redirecting `stderr` to a file produces a log without animation.
+After a successful installation, Silex reports how many packages it installed,
+how many were already present and how long the installation took.
+
 With the public domain now served by Cloudflare, Silex 0.45.0 recognizes the
 registry's `/v2` capability and reads versions stored in D1/R2. A failed
 capability check does not silently fall back to the old `/v1` index.
