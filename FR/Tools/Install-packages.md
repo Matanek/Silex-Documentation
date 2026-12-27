@@ -16,6 +16,12 @@ téléchargement. Si vous redirigez `stderr` vers un fichier, vous obtenez un
 journal sans animation. En cas de succès, Silex indique combien de packages
 ont été installés, combien étaient déjà présents et la durée totale.
 
+Si vous relancez la commande, Silex consulte le registre public pour choisir
+les versions compatibles. À l’étape `[verify]`, il vérifie la copie installée
+de chaque version retenue. Si elle est conforme, Silex affiche
+`already installed` sans télécharger à nouveau les sources ni les artefacts.
+Cette vérification nécessite donc toujours une connexion au registre.
+
 Depuis la bascule du domaine public, Silex 0.45.0 reconnaît la capacité `/v2`
 du registre Cloudflare et lit les versions conservées dans D1/R2. Une panne de
 cette vérification n'entraîne pas de retour silencieux vers l'ancien index
